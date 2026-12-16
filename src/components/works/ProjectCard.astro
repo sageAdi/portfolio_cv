@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import Tilt from "./Tilt";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, summary, stack, cover } = project.data;
+const href = `/projects/${project.id}`;
+const headingId = `project-${project.id}-title`;
+---
+
+<article class="h-full">
+  {/* The whole card is one link, named by its title so screen readers don't read the full card. */}
+  <a
+    href={href}
+    aria-labelledby={headingId}
+    class="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky"
+  >
+    <div class="bg-aqua/40 p-6">
+      <Tilt client:visible>
+        <Image
+          src={cover}
+          alt={`Cover illustration for ${title}`}
+          class="mx-auto h-48 w-auto rounded-lg"
+        />
+      </Tilt>
+    </div>
+    <div class="flex flex-1 flex-col gap-3 p-6">
+      <h3 id={headingId} class="font-display text-2xl font-bold group-hover:underline">{title}</h3>
+      <p class="text-navy/80">{summary}</p>
+      <ul aria-label="Tech stack" class="mt-auto flex flex-wrap gap-2 pt-2">
+        {stack.map((tech) => <li class="rounded bg-ice px-2 py-1 text-sm">{tech}</li>)}
+      </ul>
+    </div>
+  </a>
+</article>

@@ -50,6 +50,7 @@ test.describe("project case-study page", () => {
     await expect(back).toHaveAttribute("href", "/#works");
     await back.click();
     await expect(page).toHaveURL(/\/#works$/);
+    await expect(page.getByRole("heading", { name: "A selection of my work" })).toBeInViewport();
   });
 
   test("both seed projects are served", async ({ page }) => {
