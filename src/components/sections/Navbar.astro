@@ -68,6 +68,9 @@ const links = [
     nav.addEventListener("click", (event) => {
       if ((event.target as Element).closest("#navbar-links a")) setOpen(false);
     });
+    document.addEventListener("click", (event) => {
+      if (nav.hasAttribute("data-open") && !nav.contains(event.target as Node)) setOpen(false);
+    });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
         setOpen(false);

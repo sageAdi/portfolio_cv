@@ -3,8 +3,16 @@ import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 
+// Absolute site URL for canonical and Open Graph links. SITE_URL wins (e.g. a custom domain),
+// then Netlify's build-time URL (the site's primary address), then the current Netlify address.
+const site = process.env.SITE_URL || process.env.URL || "https://sageadiportfolio.netlify.app";
+
 export default defineConfig({
+  site,
   output: "static",
+  // Share previews need PNGs, and project covers are SVGs. Safe here: every SVG is our own,
+  // committed to the repo (the risk this guards against is untrusted, crafted SVGs).
+  image: { dangerouslyProcessSVG: true },
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],

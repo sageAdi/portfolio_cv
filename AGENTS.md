@@ -15,7 +15,6 @@ Personal portfolio site: Astro (static output) + Tailwind CSS v4, with React use
 - Projects are Markdown files in an Astro content collection, validated by schema at build time. No database, no admin panel.
 - Ship no JavaScript by default; hydrate React islands only where interaction is needed, and respect `prefers-reduced-motion`.
 - Pin dependencies to exact versions, choosing releases at least two weeks old.
-- `legacy/` holds assets from the old site awaiting porting; it is not part of the build.
 
 ## Agent skills
 

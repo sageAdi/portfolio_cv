@@ -36,3 +36,19 @@ test("Works lists only featured projects, by ascending order rather than file na
   );
   expect(hrefs).toEqual(["/projects/b-first", "/projects/d-second", "/projects/a-third"]);
 });
+
+test("Works shows a message instead of an empty list when no project is featured", async ({
+  page,
+  buildFixture,
+}) => {
+  const build = await buildFixture({
+    "hidden.md": projectFile({ title: "Hidden", order: "1", featured: "false" }),
+  });
+  expect(build.ok, build.output).toBe(true);
+
+  await page.setContent(await build.page(""));
+  const works = page.locator("section#works");
+  await expect(works.getByRole("article")).toHaveCount(0);
+  await expect(works.getByRole("list")).toHaveCount(0);
+  await expect(works.getByText(/new projects are on their way/i)).toBeVisible();
+});

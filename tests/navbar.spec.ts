@@ -59,6 +59,20 @@ test.describe("on a mobile viewport", () => {
     await expect(menu).toHaveAttribute("aria-expanded", "false");
     await expect(page).toHaveURL(/#about$/);
   });
+
+  test("clicking outside the menu closes it", async ({ page }) => {
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Main" });
+    const menu = nav.getByRole("button", { name: "Menu" });
+
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    // A point near the bottom of the screen, well clear of the open menu.
+    const viewport = page.viewportSize()!;
+    await page.mouse.click(viewport.width / 2, viewport.height - 20);
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await expect(nav.getByRole("link", { name: "Services", exact: true })).toBeHidden();
+  });
 });
 
 test.describe("on a desktop viewport", () => {

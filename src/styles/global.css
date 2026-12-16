@@ -16,8 +16,24 @@ html {
   scroll-behavior: smooth;
 }
 
+/* One visible keyboard-focus style everywhere; components may refine it with utilities. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 2px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Safety net for every component: state changes snap instead of animating. */
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
