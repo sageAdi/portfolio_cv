@@ -23,8 +23,12 @@ test("Download CV serves the resume PDF", async ({ page, request }) => {
 
 const illustrationName = /working at a desk/i;
 
+// Counts looping animations (the waving arm and leaves), not the one-off fade-in.
 const runningAnimations = (el: Element) =>
-  el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length;
+  el
+    .getAnimations({ subtree: true })
+    .filter((a) => a.playState === "running" && a.effect?.getTiming().iterations === Infinity)
+    .length;
 
 test("desk-scene illustration renders and animates", async ({ page }) => {
   await page.goto("/");

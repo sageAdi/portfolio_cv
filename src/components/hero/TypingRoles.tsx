@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 
 interface Props {
   roles: string[];
-  typeMs?: number;
-  deleteMs?: number;
-  holdMs?: number;
 }
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+const typeMs = 70;
+const deleteMs = 40;
+const holdMs = 1500;
 
 /**
  * Types each role out, holds it, deletes it, then moves to the next, looping.
@@ -15,7 +15,7 @@ const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
  * The animated text is hidden from assistive tech; the caller provides a
  * plain-text alternative.
  */
-export default function TypingRoles({ roles, typeMs = 70, deleteMs = 40, holdMs = 1500 }: Props) {
+export default function TypingRoles({ roles }: Props) {
   const [index, setIndex] = useState(0);
   const [length, setLength] = useState(roles[0]?.length ?? 0);
   const [deleting, setDeleting] = useState(false);
@@ -51,7 +51,7 @@ export default function TypingRoles({ roles, typeMs = 70, deleteMs = 40, holdMs 
 
     const timer = window.setTimeout(step, delay);
     return () => window.clearTimeout(timer);
-  }, [animate, roles, index, length, deleting, typeMs, deleteMs, holdMs]);
+  }, [animate, roles, index, length, deleting]);
 
   // Without animation, always show a whole role.
   const text = animate ? (roles[index] ?? "").slice(0, length) : (roles[index] ?? "");
