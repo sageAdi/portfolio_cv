@@ -1,3 +1,47 @@
 ---
-// About section — placeholder. Implemented by its ticket (see issue #1).
+// Skills as a plain list grouped by area (no percentages: they say nothing to a reader).
+const skillGroups = [
+  { area: "Frontend", skills: ["React", "Next.js", "Tailwind CSS", "CSS"] },
+  { area: "Backend", skills: ["Node.js", "Java"] },
+  { area: "Mobile", skills: ["React Native"] },
+  { area: "Design & tools", skills: ["Figma"] },
+];
+
+const groupId = (area: string) =>
+  `skills-${area.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 ---
+
+<section id="about" aria-labelledby="about-heading" class="px-4 py-20">
+  <div class="mx-auto max-w-5xl">
+    <h2 id="about-heading" class="text-center font-display text-3xl font-bold md:text-4xl">
+      A little about me
+    </h2>
+    <div class="mt-12 grid gap-12 md:grid-cols-2">
+      <div class="text-lg leading-relaxed">
+        <p class="font-display text-2xl font-bold">Hello,</p>
+        <p class="mt-2">
+          I’m a hard-working and passionate developer with a keen eye for detail, and a
+          determination to deliver the very highest quality. I take great pride in my work, and I
+          always try to better myself with every project I work on. I give it my full
+          determination to make it the best it can be.
+        </p>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2">
+        {
+          skillGroups.map(({ area, skills }) => (
+            <div>
+              <h3 id={groupId(area)} class="font-display text-xl font-bold">
+                {area}
+              </h3>
+              <ul aria-labelledby={groupId(area)} class="mt-3 flex flex-wrap gap-2">
+                {skills.map((skill) => (
+                  <li class="rounded-full bg-aqua px-3 py-1 text-sm font-semibold">{skill}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
