@@ -67,9 +67,8 @@ test.describe("on a mobile viewport", () => {
 
     await menu.click();
     await expect(menu).toHaveAttribute("aria-expanded", "true");
-    // A point near the bottom of the screen, well clear of the open menu.
-    const viewport = page.viewportSize()!;
-    await page.mouse.click(viewport.width / 2, viewport.height - 20);
+    // A plain heading below the menu: nothing to follow or press.
+    await page.getByRole("heading", { name: "What I do the best" }).click();
     await expect(menu).toHaveAttribute("aria-expanded", "false");
     await expect(nav.getByRole("link", { name: "Services", exact: true })).toBeHidden();
   });

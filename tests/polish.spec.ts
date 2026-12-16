@@ -34,6 +34,7 @@ test("each page has its own title, description and Open Graph tags", async ({ pa
     expect(await metaContent(page, 'meta[property="og:type"]'), route).toBeTruthy();
     expect(await metaContent(page, 'meta[property="og:url"]'), route).toMatch(/^https?:\/\//);
 
+    expect(await metaContent(page, 'meta[property="og:image:alt"]'), route).toBeTruthy();
     const ogImage = await metaContent(page, 'meta[property="og:image"]');
     expect(ogImage, `${route} og:image is absolute`).toMatch(/^https?:\/\//);
     // Share previews need a raster image; check the build actually serves it.
@@ -102,7 +103,7 @@ test("keyboard focus is visible on every link, button and form field", async ({ 
   for (const route of await sitePages(page)) {
     await page.goto(route);
     const visited = new Set<string>();
-    let kinds = new Set<string>();
+    const kinds = new Set<string>();
 
     // Tab through the page until focus wraps around to an element seen before.
     for (let step = 0; step < 100; step++) {

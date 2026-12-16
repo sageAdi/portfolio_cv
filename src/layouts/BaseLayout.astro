@@ -6,17 +6,30 @@ import defaultShareImage from "../assets/og-default.svg";
 interface Props {
   title: string;
   description: string;
-  /** Share-preview image (served as PNG); defaults to the hero desk scene. */
-  image?: ImageMetadata;
+  /** Share-preview image; defaults to the hero desk scene. */
+  image?: { src: ImageMetadata; alt: string };
   /** Open Graph type: "website" for the home page, "article" for a case study. */
   type?: "website" | "article";
 }
 
-const { title, description, image = defaultShareImage, type = "website" } = Astro.props;
+const {
+  title,
+  description,
+  image = { src: defaultShareImage, alt: "Illustration of a developer working at a desk" },
+  type = "website",
+} = Astro.props;
 
-// Chat apps and social networks don't render SVG previews, so always serve a PNG.
-const shareImage = await getImage({ src: image, format: "png", width: 1200 });
-const pageUrl = new URL(Astro.url.pathname, Astro.site);
+// Chat apps and social networks don't render SVG previews, so serve a raster image at the
+// 1200×630 (1.91:1) size they expect, cropped from the centre.
+const shareImage = await getImage({
+  src: image.src,
+  format: "jpeg",
+  width: 1200,
+  height: 630,
+  fit: "cover",
+});
+// Match the URLs the site links to (no trailing slash, except the home page).
+const pageUrl = new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), Astro.site);
 const shareImageUrl = new URL(shareImage.src, Astro.site);
 ---
 
@@ -36,6 +49,8 @@ const shareImageUrl = new URL(shareImage.src, Astro.site);
     <meta property="og:image" content={shareImageUrl} />
     <meta property="og:image:width" content={String(shareImage.attributes.width)} />
     <meta property="og:image:height" content={String(shareImage.attributes.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:image:alt" content={image.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

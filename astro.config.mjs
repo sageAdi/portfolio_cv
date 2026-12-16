@@ -4,8 +4,10 @@ import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 
 // Absolute site URL for canonical and Open Graph links. SITE_URL wins (e.g. a custom domain),
-// then Netlify's build-time URL (the site's primary address), then the current Netlify address.
-const site = process.env.SITE_URL || process.env.URL || "https://sageadiportfolio.netlify.app";
+// then Netlify's build-time URL (the site's primary address; `URL` is only trusted on Netlify,
+// as other tools set it too), then the current Netlify address.
+const netlifyUrl = process.env.NETLIFY === "true" ? process.env.URL : undefined;
+const site = process.env.SITE_URL || netlifyUrl || "https://sageadiportfolio.netlify.app";
 
 export default defineConfig({
   site,
