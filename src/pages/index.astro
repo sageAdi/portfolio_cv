@@ -1,17 +1,25 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/sections/Navbar.astro";
+import Hero from "../components/sections/Hero.astro";
+import Services from "../components/sections/Services.astro";
+import About from "../components/sections/About.astro";
+import Works from "../components/sections/Works.astro";
+import Contact from "../components/sections/Contact.astro";
+import Footer from "../components/sections/Footer.astro";
 ---
 
 <BaseLayout
   title="Aditya Maurya — Full-stack developer"
   description="Portfolio of Aditya Maurya, a full-stack developer available for freelance work."
 >
-  <main class="flex min-h-screen items-center bg-navy px-4 text-white">
-    <div class="mx-auto w-full max-w-5xl">
-      <h1 class="font-display text-4xl font-bold md:text-6xl">
-        Hi, I’m <span class="text-sky">Aditya</span>.
-      </h1>
-      <p class="mt-4 text-lg text-mint">Portfolio rebuild in progress.</p>
-    </div>
+  <Navbar />
+  <main>
+    <Hero />
+    <Services />
+    <About />
+    <Works />
+    <Contact />
   </main>
+  <Footer />
 </BaseLayout>

@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 4322; // not 4321, so a running `astro dev` is never mistaken for the build
+// Override with E2E_PORT to run several test suites side by side.
+// Default is not 4321, so a running `astro dev` is never mistaken for the build.
+const PORT = Number(process.env.E2E_PORT ?? 4322);
 
 // Tests run against the production build (`astro build`), served by `astro preview`.
 export default defineConfig({
