@@ -1,0 +1,30 @@
+---
+import { getCollection } from "astro:content";
+import ProjectCard from "../works/ProjectCard.astro";
+
+// Featured projects only, strongest first (ascending `order`).
+const projects = (await getCollection("projects", ({ data }) => data.featured)).sort(
+  (a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id),
+);
+---
+
+<section id="works" aria-labelledby="works-heading" class="bg-ice px-4 py-20">
+  <div class="mx-auto max-w-5xl">
+    <h2 id="works-heading" class="text-center font-display text-3xl font-bold md:text-4xl">
+      A selection of my work
+    </h2>
+    {
+      projects.length > 0 ? (
+        <ul class="mt-12 grid gap-8 md:grid-cols-2">
+          {projects.map((project) => (
+            <li>
+              <ProjectCard project={project} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-12 text-center text-lg">New projects are on their way. Check back soon.</p>
+      )
+    }
+  </div>
+</section>

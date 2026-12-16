@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* Design tokens: the site's palette and fonts, defined once. */
+@theme {
+  --color-navy: #272343;
+  --color-sky: #65afff;
+  --color-mint: #c7f0bd;
+  --color-ice: #e3f6f5;
+  --color-aqua: #bae8e8;
+
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Alegreya Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* One visible keyboard-focus style everywhere; components may refine it with utilities. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Safety net for every component: state changes snap instead of animating. Nothing may
+     rely on animationend/transitionend to reveal content, as these never fire here. */
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

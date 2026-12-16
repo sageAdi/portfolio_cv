@@ -1,0 +1,34 @@
+---
+// Footer: copyright line (year computed at build time) and social links.
+import SocialIcon from "../icons/SocialIcon.astro";
+
+const year = new Date().getFullYear();
+
+const socials = [
+  { label: "GitHub", href: "https://github.com/sageAdi", icon: "github" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/sageadi/", icon: "linkedin" },
+] as const;
+---
+
+<footer class="bg-navy px-4 py-8 text-white">
+  <div class="mx-auto flex w-full max-w-5xl flex-col items-center gap-4 sm:flex-row sm:justify-between">
+    <p>Copyright © {year} | Aditya Maurya</p>
+    <ul class="flex gap-4">
+      {
+        socials.map(({ label, href, icon }) => (
+          <li>
+            <a
+              href={href}
+              aria-label={label}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block rounded p-1 transition-colors hover:text-sky focus:outline-none focus:ring-2 focus:ring-sky"
+            >
+              <SocialIcon name={icon} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>
