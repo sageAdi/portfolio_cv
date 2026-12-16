@@ -59,6 +59,19 @@ test.describe("on a mobile viewport", () => {
     await expect(menu).toHaveAttribute("aria-expanded", "false");
     await expect(page).toHaveURL(/#about$/);
   });
+
+  test("clicking outside the menu closes it", async ({ page }) => {
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Main" });
+    const menu = nav.getByRole("button", { name: "Menu" });
+
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    // A plain heading below the menu: nothing to follow or press.
+    await page.getByRole("heading", { name: "What I do the best" }).click();
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await expect(nav.getByRole("link", { name: "Services", exact: true })).toBeHidden();
+  });
 });
 
 test.describe("on a desktop viewport", () => {

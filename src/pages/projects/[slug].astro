@@ -15,12 +15,13 @@ export const getStaticPaths = (async () => {
 const { project } = Astro.props;
 const { title, summary, role, stack, cover, liveUrl, repoUrl, earlyWork } = project.data;
 const { Content } = await render(project);
+const coverAlt = `Cover illustration for ${title}`;
 
 const linkClass =
   "rounded-md px-4 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky";
 ---
 
-<BaseLayout title={`${title} — Aditya Maurya`} description={summary}>
+<BaseLayout title={`${title} — Aditya Maurya`} description={summary} image={{ src: cover, alt: coverAlt }} type="article">
   <main class="mx-auto max-w-3xl px-6 py-12">
     <a
       href="/#works"
@@ -71,7 +72,7 @@ const linkClass =
 
     <Image
       src={cover}
-      alt={`Cover illustration for ${title}`}
+      alt={coverAlt}
       loading="eager"
       class="my-10 h-auto w-full rounded-lg bg-ice"
     />
