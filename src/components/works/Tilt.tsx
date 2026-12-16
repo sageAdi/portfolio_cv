@@ -27,10 +27,12 @@ export default function Tilt({ children }: { children?: ReactNode }) {
 
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerleave", reset);
+    el.addEventListener("pointercancel", reset);
     media.addEventListener("change", reset);
     return () => {
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerleave", reset);
+      el.removeEventListener("pointercancel", reset);
       media.removeEventListener("change", reset);
       reset();
     };

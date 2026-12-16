@@ -4,7 +4,7 @@ import ProjectCard from "../works/ProjectCard.astro";
 
 // Featured projects only, strongest first (ascending `order`).
 const projects = (await getCollection("projects", ({ data }) => data.featured)).sort(
-  (a, b) => a.data.order - b.data.order,
+  (a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id),
 );
 ---
 

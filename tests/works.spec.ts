@@ -92,7 +92,7 @@ test.describe("Works section", () => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/");
       await hoverCover(page);
-      // Give a client:visible island time to hydrate before asserting nothing moved.
+      // Give the tilt island every chance to load before asserting nothing moved.
       await page.waitForLoadState("networkidle");
       await hoverCover(page);
       await page.waitForTimeout(500);
