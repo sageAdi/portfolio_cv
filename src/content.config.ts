@@ -15,7 +15,8 @@ const projects = defineCollection({
       cover: image(),
       liveUrl: z.url().optional(),
       repoUrl: z.url().optional(),
-      date: z.coerce.date(),
+      // YAML parses `2024-01-31` as a date; no coercion, so `2024` is rejected.
+      date: z.date(),
       featured: z.boolean().default(true),
       order: z.number(),
       earlyWork: z.boolean().default(false),

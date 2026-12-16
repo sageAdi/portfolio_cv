@@ -26,7 +26,7 @@ test.describe("project case-study page", () => {
     await expect(page).toHaveTitle(/Resume Creator/);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
-      /PDF/,
+      "An Android app that turns a user's details into a resume saved as a PDF.",
     );
   });
 

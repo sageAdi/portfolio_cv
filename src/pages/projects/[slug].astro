@@ -26,7 +26,7 @@ const linkClass =
       href="/#works"
       class="inline-block text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-sky"
     >
-      ← Back to works
+      <span aria-hidden="true">←</span> Back to works
     </a>
 
     <header class="mt-8 space-y-4">
@@ -71,7 +71,7 @@ const linkClass =
 
     <Image
       src={cover}
-      alt={`${title} cover`}
+      alt={`Cover illustration for ${title}`}
       loading="eager"
       class="my-10 h-auto w-full rounded-lg bg-ice"
     />
