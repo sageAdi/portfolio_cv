@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Design tokens: the site's palette and fonts, defined once. */
+@theme {
+  --color-navy: #272343;
+  --color-sky: #65afff;
+  --color-mint: #c7f0bd;
+  --color-ice: #e3f6f5;
+  --color-aqua: #bae8e8;
+
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Alegreya Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
