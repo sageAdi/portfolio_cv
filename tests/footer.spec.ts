@@ -6,8 +6,11 @@ test.describe("footer", () => {
   });
 
   test("shows the copyright line with the current year", async ({ page }) => {
+    // The year is fixed at build time; tolerate a build and test run straddling New Year.
     const year = new Date().getFullYear();
-    await expect(page.getByRole("contentinfo")).toContainText(`Copyright © ${year} | Aditya Maurya`);
+    await expect(page.getByRole("contentinfo")).toContainText(
+      new RegExp(`Copyright © (${year}|${year - 1}) \\| Aditya Maurya`),
+    );
   });
 
   test("links to GitHub and LinkedIn only, as named icon links", async ({ page }) => {

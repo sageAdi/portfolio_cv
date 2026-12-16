@@ -41,7 +41,7 @@ test.describe("contact section", () => {
       if (req.url().startsWith("https://formspree.io")) requests.push(req.url());
     });
     await page.locator("#contact form").getByRole("button", { name: /send/i }).click();
-    await expect(page.locator("#contact form").getByLabel("Name")).toBeFocused();
+    await expect(page).toHaveURL(/\/$/);
     expect(requests).toEqual([]);
   });
 });

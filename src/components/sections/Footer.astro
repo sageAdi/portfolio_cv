@@ -5,8 +5,8 @@ import SocialIcon from "../icons/SocialIcon.astro";
 const year = new Date().getFullYear();
 
 const socials = [
-  { name: "GitHub", href: "https://github.com/sageAdi", icon: "github" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/sageadi/", icon: "linkedin" },
+  { label: "GitHub", href: "https://github.com/sageAdi", icon: "github" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/sageadi/", icon: "linkedin" },
 ] as const;
 ---
 
@@ -15,11 +15,11 @@ const socials = [
     <p>Copyright © {year} | Aditya Maurya</p>
     <ul class="flex gap-4">
       {
-        socials.map(({ name, href, icon }) => (
+        socials.map(({ label, href, icon }) => (
           <li>
             <a
               href={href}
-              aria-label={name}
+              aria-label={label}
               target="_blank"
               rel="noopener noreferrer"
               class="block rounded p-1 transition-colors hover:text-sky focus:outline-none focus:ring-2 focus:ring-sky"
