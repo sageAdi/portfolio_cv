@@ -1,3 +1,78 @@
 ---
-// Navbar section — placeholder. Implemented by its ticket (see issue #1).
+const links = [
+  { label: "Home", href: "#header" },
+  { label: "Services", href: "#services" },
+  { label: "About", href: "#about" },
+  { label: "Works", href: "#works" },
+  { label: "Contact", href: "#contact" },
+];
 ---
+
+<header class="fixed inset-x-0 top-0 z-50 bg-navy/95 text-white shadow-md">
+  <nav
+    aria-label="Main"
+    data-navbar
+    class="group mx-auto flex max-w-5xl flex-wrap items-center justify-between px-4 py-3"
+  >
+    <a href="#header" class="font-display text-2xl font-bold">
+      <span class="text-sky">sage</span><span class="text-mint">Adi</span>
+    </a>
+    <button
+      type="button"
+      aria-controls="navbar-links"
+      aria-expanded="false"
+      class="rounded p-2 hover:text-sky focus-visible:outline-2 focus-visible:outline-sky md:hidden"
+    >
+      <span class="sr-only">Menu</span>
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+    <ul
+      id="navbar-links"
+      class="hidden w-full flex-col gap-1 pt-3 group-data-open:flex md:flex md:w-auto md:flex-row md:gap-6 md:pt-0"
+    >
+      {
+        links.map(({ label, href }) => (
+          <li>
+            <a href={href} class="block py-2 font-semibold hover:text-sky focus-visible:text-sky md:py-0">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style is:global>
+  /* Keep anchor targets clear of the fixed navbar. */
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>("[data-navbar]");
+  const button = nav?.querySelector<HTMLButtonElement>("button[aria-controls]");
+
+  if (nav && button) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+      nav.toggleAttribute("data-open", open);
+    };
+
+    button.addEventListener("click", () => {
+      setOpen(button.getAttribute("aria-expanded") !== "true");
+    });
+    nav.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("#navbar-links a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>
